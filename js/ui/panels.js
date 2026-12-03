@@ -80,7 +80,9 @@ export function settingsHTML() {
       <button class="switch" role="switch" aria-checked="${s.sfx}" data-setting="sfx" aria-label="Effets sonores"></button></div>
     <div class="setting"><div><b>Musique</b><small>Synthwave générée en direct · raccourci : N</small></div>
       <button class="switch" role="switch" aria-checked="${s.music}" data-setting="music" aria-label="Musique"></button></div>
-    <div class="setting"><div><b>Volume de la musique</b></div>
+    <div class="setting"><div><b>Volume des effets</b><small data-volume-label="sfxVolume">${Math.round(s.sfxVolume * 100)} %</small></div>
+      <input type="range" min="0" max="1" step="0.05" value="${s.sfxVolume}" data-setting="sfxVolume" aria-label="Volume des effets sonores"></div>
+    <div class="setting"><div><b>Volume de la musique</b><small data-volume-label="volume">${Math.round(s.musicVolume * 100)} %</small></div>
       <input type="range" min="0" max="1" step="0.05" value="${s.musicVolume}" data-setting="volume" aria-label="Volume de la musique"></div>
     <div class="setting"><div><b>Classement</b><small>Efface les meilleurs scores de ce navigateur</small></div>
       <button class="btn danger" data-reset="scores"><span data-icon="trash"></span>Effacer</button></div>

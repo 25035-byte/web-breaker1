@@ -250,7 +250,21 @@ function openSettings() {
 function bindSettings() {
   const body = $('#modal-body');
   body.addEventListener('input', (e) => {
-    if (e.target.dataset.setting === 'volume') sound.setMusicVolume(Number(e.target.value));
+    const setting = e.target.dataset.setting;
+    if (setting !== 'volume' && setting !== 'sfxVolume') return;
+    const value = Number(e.target.value);
+    if (setting === 'volume') {
+      sound.setMusicVolume(value);
+    } else {
+      sound.unlock();
+      sound.setSfxVolume(value);
+    }
+    const label = body.querySelector(`[data-volume-label="${setting}"]`);
+    if (label) label.textContent = `${Math.round(value * 100)} %`;
+  });
+  // Petit son d'essai quand on relâche le curseur des effets.
+  body.addEventListener('change', (e) => {
+    if (e.target.dataset.setting === 'sfxVolume') sound.collect();
   });
   body.addEventListener('click', (e) => {
     const sw = e.target.closest('.switch');

@@ -24,7 +24,7 @@ class SoundManager {
     this.musicGain = null;
     this.noiseBuffer = null;
     this.listeners = new Set();
-    this.settings = { sfx: true, music: true, musicVolume: 0.5 };
+    this.settings = { sfx: true, music: true, musicVolume: 0.5, sfxVolume: 1 };
     try {
       Object.assign(this.settings, JSON.parse(localStorage.getItem(KEY) || '{}'));
     } catch {
@@ -53,7 +53,7 @@ class SoundManager {
         if (!AC) return;
         this.ctx = new AC();
         this.master = this.ctx.createGain();
-        this.master.gain.value = 0.55;
+        this.master.gain.value = this._sfxLevel();
         this.master.connect(this.ctx.destination);
         this.musicGain = this.ctx.createGain();
         this.musicGain.gain.value = this._musicLevel();
@@ -101,6 +101,17 @@ class SoundManager {
     this.settings.musicVolume = Math.max(0, Math.min(1, v));
     this._applyMusicGain();
     this._save();
+  }
+
+  setSfxVolume(v) {
+    this.settings.sfxVolume = Math.max(0, Math.min(1, v));
+    if (this.master) this.master.gain.setTargetAtTime(this._sfxLevel(), this.ctx.currentTime, 0.02);
+    this._save();
+  }
+
+  _sfxLevel() {
+    // 0.55 était le niveau fixe d'origine : 100 % garde le même rendu qu'avant.
+    return 0.55 * this.settings.sfxVolume;
   }
 
   duck(on) {
